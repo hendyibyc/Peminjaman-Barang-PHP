@@ -23,7 +23,7 @@ while (true) {
         ];
         $daftarBarang[] = $barangBaru;   // PUSH
         $idBerikutnya++;
-        echo "> Barang berhasil ditambahkan!\n";
+        echo "Barang berhasil ditambahkan!\n";
     } elseif ($pilih == "2") {
         // --- LIHAT ---
         if (count($daftarBarang) == 0) {
@@ -41,6 +41,11 @@ while (true) {
         }
     } elseif ($pilih == "3") {
         // --- HAPUS ---
+        //Jika tidak ada barang, tampilkan pesan error dan lanjutkan ke menu utama
+        if (count($daftarBarang) == 0) {
+            echo "Belum ada barang dipinjam.\n";
+            continue;
+        }
         $idHapus = (int) readline("Masukkan ID barang yang ingin dihapus: ");
         // membuat $index untuk menyimpan index array dari barang yang ingin dihapus
         $index = -1;
